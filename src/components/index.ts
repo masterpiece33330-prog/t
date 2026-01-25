@@ -14,3 +14,6 @@ export { QuantityInputScreen } from './QuantityInput';
 export { EditorView } from './EditorView';
 export type { ViewMode, EditorTool } from './EditorView';
 export { BottomContextPanel } from './BottomPanel';
+
+// Mobile Optimization
+export { MobileContainer, ResponsiveLayout, TouchFeedback } from './MobileOptimized';

@@ -11,6 +11,9 @@ out/
 
 # Testing
 coverage/
+playwright-report/
+test-results/
+.playwright/
 
 # IDE
 .idea/

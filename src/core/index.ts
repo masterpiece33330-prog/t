@@ -11,3 +11,13 @@ export {
   getPatternPlacement,
   calculatePatternGridSize
 } from './patterns';
+export {
+  splitTile,
+  splitTileInTwo,
+  splitTileInFour,
+  splitTileDiagonal,
+  applyTileSplit,
+  canSplitTile,
+  mergeTiles
+} from './TileSplitter';
+export type { SplitDirection, SplitCount } from './TileSplitter';

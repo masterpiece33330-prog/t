@@ -26,7 +26,7 @@ const mockWebGLContext = {
 };
 
 // Mock canvas getContext
-HTMLCanvasElement.prototype.getContext = vi.fn((contextType: string) => {
+(HTMLCanvasElement.prototype.getContext as any) = vi.fn((contextType: string) => {
   if (contextType === 'webgl' || contextType === 'webgl2') {
     return mockWebGLContext;
   }

@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { colors, typography, spacing, borderRadius, shadows, zIndex, layout } from '@/styles';
+import { colors, typography, spacing, borderRadius, shadows, zIndex } from '@/styles';
 import { useHaptics } from '@/styles/haptics';
-import type { Tile, TilePattern, TileCalculationResult } from '@/types';
+import type { Tile, PatternType, TileCalculationResult } from '@/types';
 
 /**
  * Bottom Context Panel
@@ -22,7 +22,7 @@ interface BottomContextPanelProps {
   tileWidth: number;
   tileHeight: number;
   gapSize: number;
-  pattern: TilePattern;
+  pattern: PatternType;
 
   // 선택된 타일
   selectedTile?: Tile | null;
@@ -31,7 +31,7 @@ interface BottomContextPanelProps {
   onTileWidthChange?: (width: number) => void;
   onTileHeightChange?: (height: number) => void;
   onGapChange?: (gap: number) => void;
-  onPatternChange?: (pattern: TilePattern) => void;
+  onPatternChange?: (pattern: PatternType) => void;
 }
 
 type PanelState = 'collapsed' | 'half' | 'expanded';
@@ -42,7 +42,7 @@ const PANEL_HEIGHTS: Record<PanelState, string> = {
   expanded: '70vh',
 };
 
-const PATTERNS: { value: TilePattern; label: string; icon: string }[] = [
+const PATTERNS: { value: PatternType; label: string; icon: string }[] = [
   { value: 'STRAIGHT', label: '직선', icon: '▦' },
   { value: 'BRICK', label: '벽돌', icon: '🧱' },
   { value: 'HERRINGBONE', label: '헤링본', icon: '⌇' },
@@ -258,8 +258,8 @@ export function BottomContextPanel({
               <div style={styles.detailGrid}>
                 <DetailItem label="전체 타일" value={calculationResult.fullTiles} />
                 <DetailItem label="절단 타일" value={calculationResult.cutTiles} />
-                <DetailItem label="가로 배치" value={calculationResult.tilesX} />
-                <DetailItem label="세로 배치" value={calculationResult.tilesY} />
+                <DetailItem label="총 타일" value={calculationResult.totalTiles} />
+                <DetailItem label="로스율" value={calculationResult.wastePercentage} />
               </div>
             </section>
           )}

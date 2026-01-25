@@ -8,3 +8,9 @@ export { TilesPOC } from './TilesPOC';
 export { ProjectList } from './ProjectList';
 export { ErrorBoundary, ErrorProvider, ErrorToast, useError } from './ErrorBoundary';
 export { WebGLCheck, useWebGLSupport, checkWebGLSupport } from './WebGLCheck';
+
+// New UI Components (Component Blueprint)
+export { QuantityInputScreen } from './QuantityInput';
+export { EditorView } from './EditorView';
+export type { ViewMode, EditorTool } from './EditorView';
+export { BottomContextPanel } from './BottomPanel';

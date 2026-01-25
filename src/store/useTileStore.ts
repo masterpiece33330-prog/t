@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
+import { debounce } from 'lodash';
 import type { Tile, TileProject, PatternType, TileCalculationResult } from '@/types';
 import { TileCalculator } from '@/core/TileCalculator';
 import { QuadTreeNode } from '@/core/QuadTree';
@@ -11,6 +12,9 @@ import { QuadTreeNode } from '@/core/QuadTree';
  * - 디바운스: 입력값 변경 후 500ms 대기
  * - 증분 업데이트: Gap만 변경 시 위치만 조정
  */
+
+// 디바운스 지연 시간 (Option D 명세: 500ms)
+const DEBOUNCE_DELAY = 500;
 
 interface TileState {
   // 프로젝트 설정
@@ -68,6 +72,43 @@ const initialState = {
 // TileCalculator 인스턴스 (재사용)
 let calculator: TileCalculator | null = null;
 
+// 실제 계산 함수 (디바운스 대상)
+const performCalculation = (
+  state: Pick<TileState, 'areaWidth' | 'areaHeight' | 'tileWidth' | 'tileHeight' | 'gapSize' | 'pattern'>,
+  set: (partial: Partial<TileState>) => void
+) => {
+  try {
+    if (!calculator) {
+      calculator = new TileCalculator();
+    }
+
+    const result = calculator.calculate(
+      {
+        areaWidth: state.areaWidth,
+        areaHeight: state.areaHeight,
+        tileWidth: state.tileWidth,
+        tileHeight: state.tileHeight,
+        gapSize: state.gapSize,
+        startLine: { x: 'LEFT', y: 'TOP' }
+      },
+      { pattern: state.pattern }
+    );
+
+    set({
+      tiles: result.tiles,
+      quadTree: calculator.getQuadTree(),
+      calculationResult: result,
+      isCalculating: false
+    });
+  } catch (error) {
+    console.error('Tile calculation failed:', error);
+    set({ isCalculating: false });
+  }
+};
+
+// 디바운스된 계산 함수 (Option D 리스크 #2: 500ms 대기)
+const debouncedCalculation = debounce(performCalculation, DEBOUNCE_DELAY);
+
 export const useTileStore = create<TileState>()(
   devtools(
     (set, get) => ({
@@ -76,57 +117,30 @@ export const useTileStore = create<TileState>()(
       setProjectInfo: (id, name) => set({ projectId: id, projectName: name }),
 
       setAreaDimensions: (width, height) => {
-        set({ areaWidth: width, areaHeight: height });
-        get().calculateTiles();
+        set({ areaWidth: width, areaHeight: height, isCalculating: true });
+        debouncedCalculation(get(), set);
       },
 
       setTileDimensions: (width, height) => {
-        set({ tileWidth: width, tileHeight: height });
-        get().calculateTiles();
+        set({ tileWidth: width, tileHeight: height, isCalculating: true });
+        debouncedCalculation(get(), set);
       },
 
       setGapSize: (gap) => {
-        set({ gapSize: gap });
-        get().calculateTiles();
+        set({ gapSize: gap, isCalculating: true });
+        debouncedCalculation(get(), set);
       },
 
       setPattern: (pattern) => {
-        set({ pattern });
-        get().calculateTiles();
+        set({ pattern, isCalculating: true });
+        debouncedCalculation(get(), set);
       },
 
       calculateTiles: () => {
         const state = get();
         set({ isCalculating: true });
-
-        try {
-          // Calculator 초기화/재사용
-          if (!calculator) {
-            calculator = new TileCalculator();
-          }
-
-          const result = calculator.calculate(
-            {
-              areaWidth: state.areaWidth,
-              areaHeight: state.areaHeight,
-              tileWidth: state.tileWidth,
-              tileHeight: state.tileHeight,
-              gapSize: state.gapSize,
-              startLine: { x: 'LEFT', y: 'TOP' }
-            },
-            { pattern: state.pattern }
-          );
-
-          set({
-            tiles: result.tiles,
-            quadTree: calculator.getQuadTree(),
-            calculationResult: result,
-            isCalculating: false
-          });
-        } catch (error) {
-          console.error('Tile calculation failed:', error);
-          set({ isCalculating: false });
-        }
+        // 즉시 실행 (초기 로드 등)
+        performCalculation(state, set);
       },
 
       setViewMode: (mode) => set({ viewMode: mode }),

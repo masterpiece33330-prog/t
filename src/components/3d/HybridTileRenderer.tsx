@@ -257,9 +257,12 @@ export const HybridTileRenderer = forwardRef<
           return;
         if (!staticMeshRef.current || !editingGroupRef.current) return;
 
-        // 1. 편집 메시 제거
+        // 1. 편집 메시 제거 + 리소스 정리 (메모리 누수 방지)
         editingGroupRef.current.remove(tileState.editMesh);
         tileState.editMesh.geometry.dispose();
+        if (tileState.editMesh.material instanceof THREE.Material) {
+          tileState.editMesh.material.dispose();
+        }
 
         // 2. InstancedMesh에 다시 표시
         const matrix = new THREE.Matrix4();

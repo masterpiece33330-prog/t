@@ -1,0 +1,18 @@
+Parameter_Name,Base_Value,Unit,Min_Range,Max_Range,Source,Sensitivity_Priority,Notes
+Initial_Allostatic_Load,45,dimensionless,30,60,Literature synthesis,High,Starting stress burden for typical youth
+Initial_Social_Capital,30,dimensionless,15,45,Qualitative calibration,High,Network resources at model start
+Initial_Housing_Stability,20,dimensionless,10,35,Shelter intake data patterns,High,Low stability reflecting entry state
+Initial_System_Trust,25,dimensionless,10,40,Interview synthesis,Medium,Generally low trust at entry
+Stress_Sensitivity,0.8,1/month,0.5,1.2,Model calibration,High,How quickly stress accumulates
+Recovery_Time_Constant,6,months,3,12,Allostatic load literature,High,Time constant for recovery process
+Social_Erosion_Rate_Constant,0.15,1/month,0.08,0.25,Network disruption studies,Medium,Rate of network decay under instability
+Trust_Decay_Rate,0.1,1/month,0.05,0.2,Qualitative synthesis,Medium,How quickly trust erodes
+Trust_Building_Rate_Constant,0.05,1/month,0.02,0.1,Service engagement data,Low,Slow trust rebuilding process
+HF4Y_Intensity,70,dimensionless,50,90,HF4Y program standards,High,Intervention strength when active
+HF4Y_Ramp_Time,3,months,1,6,Implementation literature,Medium,Time to reach full intensity
+Housing_Support_Effectiveness,0.7,dimensionless,0.5,0.9,HF4Y outcome studies,High,Efficacy of housing support
+Service_Accessibility,50,dimensionless,30,70,System mapping,Medium,Baseline service accessibility
+Stigma_Exposure,40,dimensionless,20,60,Youth reports,Medium,Experienced stigma level
+System_Barriers,45,dimensionless,30,60,Service navigation studies,Medium,Administrative and access barriers
+Stress_Threshold_High,70,dimensionless,60,80,Clinical literature,Low,Threshold for severe stress effects
+Social_Capital_Threshold,40,dimensionless,30,50,Network analysis,Low,Minimum for protective effects

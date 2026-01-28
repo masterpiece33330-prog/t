@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "SystemDynamics-YouthHomelessness-HF4Y"
+authors:
+  - family-names: "Cho"
+    given-names: "Mingi"
+repository-code: "https://github.com/masterpiece33330-prog/SystemDynamics-YouthHomelessness-HF4Y"
+abstract: "Supplementary materials and model specification for the System Dynamics analysis of youth homelessness trajectories and Housing First for Youth (HF4Y) interventions."
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-01-28"
+keywords:
+  - system dynamics
+  - youth homelessness
+  - Housing First for Youth
+  - HF4Y
+  - simulation model

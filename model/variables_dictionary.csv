@@ -1,0 +1,17 @@
+Variable_Name,Type,Definition,Unit,Initial_Value,Range,Source_Reference
+Allostatic_Load,Stock,Cumulative physiological stress burden from chronic adversity,dimensionless (0-100),45,0-100,McEwen & Stellar 1993; adapted
+Social_Capital,Stock,Network strength and available trust-based resources,dimensionless (0-100),30,0-100,Putnam 2000; adapted for youth
+Housing_Stability,Stock,Security and permanence of current housing situation,dimensionless (0-100),20,0-100,Operational definition
+System_Trust,Stock,Youth trust level in formal support systems and services,dimensionless (0-100),25,0-100,Qualitative data synthesis
+Stress_Accumulation_Rate,Flow,Rate of stress burden increase,units/month,variable,0-10,Model calibration
+Recovery_Rate,Flow,Rate of physiological and psychological recovery,units/month,variable,0-5,Literature review
+Social_Capital_Building_Rate,Flow,Rate of social network strengthening,units/month,variable,0-3,Model calibration
+Social_Capital_Erosion_Rate,Flow,Rate of social network degradation,units/month,variable,0-5,Model calibration
+Stabilization_Rate,Flow,Rate of housing situation improvement,units/month,variable,0-10,HF4Y literature
+Destabilization_Rate,Flow,Rate of housing situation degradation,units/month,variable,0-8,Shelter data patterns
+Trust_Building_Rate,Flow,Rate of system trust increase,units/month,variable,0-3,Qualitative synthesis
+Trust_Erosion_Rate,Flow,Rate of system trust decrease,units/month,variable,0-5,Qualitative synthesis
+Housing_Instability,Auxiliary,Inverse of housing stability (100 - Housing_Stability),dimensionless,80,0-100,Calculated
+Service_Engagement,Auxiliary,Level of active engagement with support services,dimensionless (0-100),variable,0-100,Model calibration
+HF4Y_Intervention,Auxiliary,Active HF4Y intervention intensity,dimensionless,0 or specified,0-100,Scenario parameter
+Negative_Service_Experiences,Auxiliary,Frequency of negative interactions with services,events/month,variable,0-10,Qualitative data

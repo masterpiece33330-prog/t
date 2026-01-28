@@ -1,0 +1,114 @@
+================================================================================
+SYSTEM DYNAMICS MODEL: Youth Homelessness & HF4Y Interventions
+================================================================================
+Version: 1.0.0
+Last Updated: 2026-01-28
+Compatible with: Vensim DSS/PLE, Stella Architect, PySD
+================================================================================
+
+--------------------------------------------------------------------------------
+SECTION 1: STOCK VARIABLES (State Variables)
+--------------------------------------------------------------------------------
+
+Allostatic_Load(t) = INTEG(
+    Stress_Accumulation_Rate - Recovery_Rate,
+    Initial_Allostatic_Load
+)
+    UNITS: dimensionless (0-100 scale)
+    DESCRIPTION: Cumulative physiological stress burden
+
+Social_Capital(t) = INTEG(
+    Social_Capital_Building_Rate - Social_Capital_Erosion_Rate,
+    Initial_Social_Capital
+)
+    UNITS: dimensionless (0-100 scale)
+    DESCRIPTION: Network strength and trust resources
+
+Housing_Stability(t) = INTEG(
+    Stabilization_Rate - Destabilization_Rate,
+    Initial_Housing_Stability
+)
+    UNITS: dimensionless (0-100 scale)
+    DESCRIPTION: Security and permanence of housing situation
+
+System_Trust(t) = INTEG(
+    Trust_Building_Rate - Trust_Erosion_Rate,
+    Initial_System_Trust
+)
+    UNITS: dimensionless (0-100 scale)
+    DESCRIPTION: Youth trust in formal support systems
+
+--------------------------------------------------------------------------------
+SECTION 2: REINFORCING FEEDBACK LOOPS
+--------------------------------------------------------------------------------
+
+--- R1: Chronic Neglect Amplification Loop ---
+Stress_Accumulation_Rate = f(Allostatic_Load, Housing_Instability, Service_Gaps)
+    WHERE: Higher allostatic load → reduced coping → more stress accumulation
+
+--- R2: Social Erosion Loop ---
+Social_Capital_Erosion_Rate = f(Housing_Instability, Allostatic_Load)
+    WHERE: Housing instability → network disruption → further isolation
+
+--- R3: System Avoidance Loop ---
+Trust_Erosion_Rate = f(Negative_Service_Experiences, Allostatic_Load)
+    WHERE: Negative experiences → avoidance → missed support → worse outcomes
+
+--------------------------------------------------------------------------------
+SECTION 3: BALANCING FEEDBACK LOOPS
+--------------------------------------------------------------------------------
+
+--- B1: HF4Y Stabilization Loop ---
+Stabilization_Rate = f(HF4Y_Intervention, Housing_Support_Intensity)
+    WHERE: Housing First approach → immediate stability → reduced stress
+
+--- B2: Recovery Loop ---
+Recovery_Rate = f(Housing_Stability, Social_Capital, Service_Engagement)
+    WHERE: Stable housing → stress recovery → improved functioning
+
+--------------------------------------------------------------------------------
+SECTION 4: AUXILIARY VARIABLES
+--------------------------------------------------------------------------------
+
+Housing_Instability = 100 - Housing_Stability
+    UNITS: dimensionless
+
+Service_Engagement = f(System_Trust, Service_Accessibility)
+    UNITS: dimensionless
+
+Negative_Service_Experiences = f(System_Barriers, Stigma_Exposure)
+    UNITS: events/month
+
+HF4Y_Intervention = IF_THEN_ELSE(HF4Y_Active = 1, HF4Y_Intensity, 0)
+    UNITS: dimensionless
+
+--------------------------------------------------------------------------------
+SECTION 5: PARAMETERS (see parameters/parameters.csv for values)
+--------------------------------------------------------------------------------
+
+Initial_Allostatic_Load          [see parameters.csv]
+Initial_Social_Capital           [see parameters.csv]
+Initial_Housing_Stability        [see parameters.csv]
+Initial_System_Trust             [see parameters.csv]
+Stress_Sensitivity               [see parameters.csv]
+Recovery_Time_Constant           [see parameters.csv]
+Social_Erosion_Rate_Constant     [see parameters.csv]
+Trust_Decay_Rate                 [see parameters.csv]
+HF4Y_Intensity                   [see parameters.csv]
+HF4Y_Active                      [see parameters.csv]
+
+--------------------------------------------------------------------------------
+SECTION 6: LOOKUP FUNCTIONS
+--------------------------------------------------------------------------------
+
+Stress_Response_Curve(x) =
+    [(0,0)-(100,100)], (0,0), (20,15), (40,35), (60,60), (80,85), (100,100)
+    DESCRIPTION: Nonlinear stress accumulation response
+
+Recovery_Efficiency_Curve(x) =
+    [(0,0)-(100,1)], (0,0.1), (25,0.3), (50,0.6), (75,0.85), (100,1.0)
+    DESCRIPTION: Recovery rate as function of support level
+
+--------------------------------------------------------------------------------
+END OF MODEL SPECIFICATION
+--------------------------------------------------------------------------------
